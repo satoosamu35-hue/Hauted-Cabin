@@ -147,21 +147,36 @@ def ghost_fight(ghost_name, reward_letter=None):
         death()
 
 def room_one():
-    print("You enter the sitting room...")
+    global coins
+    slow_print("You enter the sitting room...", delay=1.5)
+    time.sleep(1)
     print("Something moves behind the curtains...")
 
     ghost_fight("Patricia", "V")
 
     print("The room falls silent...")
 
-    choice = input("What would you like to do? ")
+    choice = input("What would you like to do?: (1,2) ")
 
     if choice == "1":
         print("You inspect the furniture...")
+        time.sleep(1)
+        print(f"{BLUE} you find a envelope, inside it contains a smudged out note{RESET}")
+        time.sleep(1)
+        print(f"{RED} he is not friendly you must- {RESET}")
+        time.sleep(1.5)
+        glitch_shake(f"{BLOOD} woah there! what did i warn you about.{RESET}")
+        time.sleep(2)
+        print(f"{GREEN} i think its best you move on{RESET}")
+
 
     elif choice == "2":
         print("You find an old, dusty cabinet...")
-        # No letter collection here!
+        time.sleep(1)
+        print(f"{BLUE} you open the door to find a small chest,{RESET}")
+        Rcoins = random.randint(1, 20)
+        print(f"{YELLOW} The chest contained {Rcoins} coins{RESET}")
+
 
     else:
         print("Invalid choice.")
@@ -218,12 +233,13 @@ print()
 print(f"{GREEN} Welcome to LILLYS Mansion. Who am i you ask?{RESET}")
 time.sleep(2)
 glitch_shake(f"{BLOOD} im #$%&^$@{RESET}")
+time.sleep(0.5)
 print()
 print()
-name = input(f"{GREEN} What is your name?")
+name = input(f"{GREEN} What is your name? ")
 time.sleep(1)
 print("so your name is", name, f"huh? i used to know someone of that name. they were{RESET}", f"{RED} too curious {RESET}")
-time.sleep(2)
+time.sleep(3)
 glitch_shake("\033[38;5;94mSLAM!\033[0m")
 time.sleep(1)
 slow_print(f"{GREEN} oh no! would you look at that \n the door is locked. guess your stuck in here. good luck {BLUE}{name}{RESET}")
@@ -255,22 +271,5 @@ time.sleep(2)
 glitch_shake(f"{BLOOD} just dont touch anything important. {RESET}")
 
 #room one :D
-def room_one():
-    print("You enter the sitting room...")
-    print("Something moves behind the curtains...")
 
-    ghost_fight("Patricia", "V")
-
-    print("The room falls silent...")
-
-    choice = input("What would you like to do? ")
-
-    if choice == "1":
-        print("You inspect the furniture...")
-
-    elif choice == "2":
-        print("You find an old, dusty cabinet...")
-        # No letter collection here!
-
-    else:
-        print("Invalid choice.")
+room_one()
