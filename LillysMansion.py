@@ -157,29 +157,29 @@ def room_one():
     print("The room falls silent...")
 
     choice = input("What would you like to do?: (1,2) ")
-
-    if choice == "1":
-        print("You inspect the furniture...")
-        time.sleep(1)
-        print(f"{BLUE} you find a envelope, inside it contains a smudged out note{RESET}")
-        time.sleep(1)
-        print(f"{RED} he is not friendly you must- {RESET}")
-        time.sleep(1.5)
-        glitch_shake(f"{BLOOD} woah there! what did i warn you about.{RESET}")
-        time.sleep(2)
-        print(f"{GREEN} i think its best you move on{RESET}")
-
-
-    elif choice == "2":
-        print("You find an old, dusty cabinet...")
-        time.sleep(1)
-        print(f"{BLUE} you open the door to find a small chest,{RESET}")
-        Rcoins = random.randint(1, 20)
-        print(f"{YELLOW} The chest contained {Rcoins} coins{RESET}")
+    while True:
+        if choice == "1":
+            print("You inspect the furniture...")
+            time.sleep(1)
+            print(f"{BLUE} you find a envelope, inside it contains a smudged out note{RESET}")
+            time.sleep(1)
+            print(f"{RED} he is not friendly you must- {RESET}")
+            time.sleep(1.5)
+            glitch_shake(f"{BLOOD} woah there! what did i warn you about.{RESET}")
+            time.sleep(2)
+            print(f"{GREEN} i think its best you move on{RESET}")
+            break
 
 
-    else:
-        print("Invalid choice.")
+        elif choice == "2":
+            print("You find an old, dusty cabinet...")
+            time.sleep(1)
+            print(f"{BLUE} you open the door to find a small chest,{RESET}")
+            Rcoins = random.randint(1, 20)
+            print(f"{YELLOW} The chest contained {Rcoins} coins{RESET}")
+            break
+        else:
+            print("Invalid choice.")
 def empty_room():
     global coins
 
@@ -309,3 +309,4 @@ glitch_shake(f"{BLOOD} just dont touch anything important. {RESET}")
 #room one :D
 
 room_one()
+print(letters)
