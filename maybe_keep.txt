@@ -1,0 +1,41 @@
+class player:
+    def __init__(self):
+        self.health = 100
+        self.max_health = 100
+        self.coins = 0 
+        self.inventory = ["SuperVac", "flashlight", "phone", "mansion map"]  
+        self.flashlight_on = False
+        self.vacuum_power = 1 
+        self.location = "entrance"  
+
+
+# old battle for ghost ehhh im trying things
+def tut_ghost_fight():
+    print(f"{ICE} a ghost appears!{RESET}")
+    global player_hp, ghost_hp, coins
+    while ghost_hp > 0 and player_hp > 0:
+        slow_print("1. Shine Flashlight \n 2. Check Health")
+        choice = int(input("> "))
+
+        if choice == 1:
+            ghost_hp -= 10
+            print(f"{PURPLE} You stunned the ghost {RESET}")
+            time.sleep(0.5)
+            if ghost_hp > 0:
+                ghost_attack()
+        elif choice == 2:
+            print(f"Ghost HP: {ghost_hp}")
+            print(f"Your HP: {player_hp}")
+        else:
+            print(f"{GREY} invalid choice {RESET}")
+
+    if ghost_hp <= 0:
+        print(f"{ICE} you defeated the ghost")
+        coins += 10
+        print(f"{YELLOW} You earned 10 coin!")
+        
+    elif player_hp <= 0:
+        glitch_shake(f"{BLOOD} YOU LOST {RESET}")
+        time.sleep(2)
+        glitch_shake(f"{BLOOD} jOIn tHe rESt oF tHeM iN hElL {RESET}")
+        death()
