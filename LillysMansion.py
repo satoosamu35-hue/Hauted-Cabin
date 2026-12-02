@@ -219,6 +219,42 @@ def empty_room():
 
         else:
             print("Invalid choice.")
+
+def room_two():
+    global coins
+    slow_print("You enter the sitting room...", delay=1.5)
+    time.sleep(1)
+    print("Something moves behind the curtains...")
+
+    ghost_fight("Koby", "I")
+
+    print("The room falls silent...")
+
+    choice = input("What would you like to do?: (1,2) ")
+
+    if choice == "1":
+        print("You inspect the furniture...")
+        time.sleep(1)
+        print(f"{BLUE} you find a book, the cover is all scribbled out you can vaguely make out the title{RESET}")
+        time.sleep(1)
+        print(f"{PALE} '▓▓ feast▓▓▓▓ landlord' {RESET}")
+        time.sleep(1.5)
+        glitch_shake(f"{BLOOD} what an odd book! these old tennants never taking care of property{RESET}")
+        time.sleep(2)
+        print(f"{GREEN} you should move on {RESET}")
+
+
+    elif choice == "2":
+        print("You find an old couch...")
+        time.sleep(1)
+        print(f"{BLUE} you shove your hand in the cushion,{RESET}")
+        Rcoins = random.randint(1, 20)
+        print(f"{YELLOW} you pulled out {Rcoins} coins{RESET}")
+
+
+    else:
+        print("Invalid choice.")
+
 #variables 
 lives = 5
 coins = 0
