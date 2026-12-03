@@ -94,7 +94,6 @@ def death():
     print(f"{BLOOD}+==================================+{RESET}")
 
 
-
 def ghost_fight(ghost_name, reward_letter=None):
     global player_hp, ghost_hp, coins
 
@@ -127,17 +126,13 @@ def ghost_fight(ghost_name, reward_letter=None):
         print(f"{YELLOW} You earned 10 coins!{RESET}")
 
         if reward_letter is not None:
-            if reward_letter not in letters:
-                letters.append(reward_letter)
-                inventory.append("Mysterious paper")
+            letters.append(reward_letter)
+            inventory.append("Mysterious paper")
 
-                print()
-                slow_print(f"{PURPLE} The ghost dropped something... {RESET}")
-                time.sleep(1)
-                print(f"{YELLOW} You found a letter: {reward_letter}!{RESET}")
-
-            else:
-                print("You've already collected this letter.")
+            print()
+            slow_print(f"{PURPLE} The ghost dropped something... {RESET}")
+            time.sleep(1)
+            print(f"{YELLOW} You found a letter: {reward_letter}!{RESET}")
 
     elif player_hp <= 0:
         glitch_shake(f"{BLOOD} YOU LOST {RESET}")
@@ -145,6 +140,8 @@ def ghost_fight(ghost_name, reward_letter=None):
         glitch_shake(f"{BLOOD} jOIn tHe rESt oF tHeM iN hElL {RESET}")
         time.sleep(2)
         death()
+        sys.exit()
+
 
 def room_one():
     global coins
@@ -156,8 +153,8 @@ def room_one():
 
     print("The room falls silent...")
 
-    choice = input("What would you like to do?: (1,2) ")
     while True:
+        choice = input("What would you like to do?: (1,2) ")
         if choice == "1":
             print("You inspect the furniture...")
             time.sleep(1)
@@ -177,11 +174,13 @@ def room_one():
             print(f"{BLUE} you open the door to find a small chest,{RESET}")
             Rcoins = random.randint(1, 20)
             print(f"{YELLOW} The chest contained {Rcoins} coins{RESET}")
+            coins += Rcoins
             break
         else:
             print("Invalid choice.")
 def empty_room():
     global coins
+    desk_searched = False
 
     print(f"{PURPLE} You enter a quiet study... {RESET}")
     time.sleep(1)
@@ -226,7 +225,7 @@ def room_two():
     time.sleep(1)
     print("Something moves behind the curtains...")
 
-    ghost_fight("Koby", "I")
+    ghost_fight("Koby", "A")
 
     print("The room falls silent...")
 
@@ -250,10 +249,191 @@ def room_two():
         print(f"{BLUE} you shove your hand in the cushion,{RESET}")
         Rcoins = random.randint(1, 20)
         print(f"{YELLOW} you pulled out {Rcoins} coins{RESET}")
+        coins += Rcoins
 
 
     else:
         print("Invalid choice.")
+def room_three():
+    global coins
+    slow_print("You enter the dining room...", delay=1.5)
+    time.sleep(1)
+    print("Something moves under the tablecloth...")
+
+    ghost_fight("beatrice", "R")
+
+    print("The room falls silent...")
+
+    choice = input("What would you like to do?: (1,2) ")
+
+    if choice == "1":
+        print("You inspect the items on the dining table...")
+        time.sleep(1)
+        print(f"{BLUE} you find a pocket watch, the picture inside is all scratch out{RESET}")
+        time.sleep(1)
+        print(f"{PALE} 'you see the vague photo of a man ' {RESET}")
+        time.sleep(1.5)
+        glitch_shake(f"{BLOOD} what an weird item! these old tennants always leaving stuff lying around{RESET}")
+        time.sleep(2)
+        print(f"{GREEN} you should move on {RESET}")
+
+
+    elif choice == "2":
+        print("You find a breifcase...")
+        time.sleep(1)
+        print(f"{BLUE} you you open the case on the table{RESET}")
+        Rcoins = random.randint(1, 20)
+        print(f"{YELLOW} you pulled out {Rcoins} coins{RESET}")
+        coins += Rcoins
+    else:
+        print("Invalid choice.")
+def room_four():
+    global coins
+    slow_print("You enter the nursery...", delay=1.5)
+    time.sleep(1)
+    print("Something moves behind the cradle...")
+
+    ghost_fight("OLiver", "I")
+
+    print("The room falls silent...")
+
+    choice = input("What would you like to do?: (1,2) ")
+
+    if choice == "1":
+        print("You inspect the crib...")
+        time.sleep(1)
+        print(f"{BLUE} you find a small blanket ripped up the emborided tore up but you can make out a couple of words {RESET}")
+        time.sleep(1)
+        print(f"{PALE} '▓▓▓▓▓▓ how could you' {RESET}")
+        time.sleep(1.5)
+        glitch_shake(f"{BLOOD} wow that mustve been a strong baby! these people must be some weirdos {RESET}")
+        time.sleep(2)
+        print(f"{GREEN} you should move on {RESET}")
+
+
+    elif choice == "2":
+        print("You find an uneven moblie haning from the roof...")
+        time.sleep(1)
+        print(f"{BLUE} you pull at the strings,{RESET}")
+        Rcoins = random.randint(1, 20)
+        print(f"{YELLOW} you pulled off {Rcoins} coins{RESET}")
+        coins += Rcoins
+
+
+    else:
+        print("Invalid choice.")
+
+def room_five():
+    global coins
+    slow_print("You enter the portrait...", delay=1.5)
+    time.sleep(1)
+    print("a painting falls...")
+
+    ghost_fight("Madeline", "A")
+
+    print("The room falls silent...")
+
+    choice = input("What would you like to do?: (1,2) ")
+
+    if choice == "1":
+        print("You look at the portraits...")
+        time.sleep(1)
+        slow_print(f"{BLUE} one of the prainting is ripped and painted over with black {RESET}")
+        time.sleep(1)
+        print(f"{PALE} 'you see the vague photo of a man similar to the one from the pocket watch' {RESET}")
+        time.sleep(1.5)
+        glitch_shake(f"{BLOOD}these rude ghosts! recking everything i own. {RESET}")
+        time.sleep(2)
+        print(f"{GREEN} you should move on {RESET}")
+
+
+    elif choice == "2":
+        print("You find a supplies case...")
+        time.sleep(1)
+        print(f"{BLUE}  you open the case on the table{RESET}")
+        Rcoins = random.randint(1, 20)
+        print(f"{YELLOW} you pulled out {Rcoins} coins{RESET}")
+        coins += Rcoins
+    else:
+        print("Invalid choice.")
+def room_six():
+
+    global coins
+    slow_print("You enter the basement...", delay=1.5)
+    time.sleep(1)
+    print("Something moves...")
+
+    ghost_fight("Silas", "N")
+
+    print("The room falls silent...")
+
+    choice = input("What would you like to do?: (1,2) ")
+
+    if choice == "1":
+        print("You inspect the room...")
+        time.sleep(1)
+        print(f"{BLUE} there isnt anything here{RESET}")
+        time.sleep(1)
+        print(f"{PALE} 'you hear the door behind you' {RESET}")
+        time.sleep(1.5)
+        glitch_shake(f"{BLOOD} what did i tell you about stayin out of places you shouldnt be{RESET}")
+        time.sleep(2)
+        print(f"{GREEN} you should move on {RESET}")
+
+
+    elif choice == "2":
+        glitch_shake(f"{BLOOD} WHAT MAKE YOU THINK YOU GET A CHOICE")
+    else:
+        print("Invalid choice.")
+
+
+def ending():
+    global lives
+
+    print()
+    glitch_shake(f"{BLOOD} YOU FOUND THE EXIT. {RESET}")
+    time.sleep(1)
+
+    slow_print(f"{GREEN} well... look at you. you actually made it.")
+    slow_print("now there's just one little thing left.")
+    time.sleep(1)
+
+    print(f"{PURPLE} The letters you've collected: {RESET}")
+
+    scrambled_letters = letters.copy()
+    random.shuffle(scrambled_letters)
+
+    print(f"{YELLOW}{'  '.join(scrambled_letters)}{RESET}")
+
+    print()
+    slow_print("put them together. tell me my name.")
+    time.sleep(1)
+
+    while lives > 0:
+        print(f"{RED} Chances remaining: {lives}{RESET}")
+        guess = input("My name is... ").strip().upper()
+
+        if guess == "VARIAN":
+            print()
+            glitch_shake(f"{BGREEN} CORRECT. {RESET}")
+            time.sleep(1)
+
+            slow_print(f"{GREEN} ...so you figured it out.")
+            slow_print("my name is Varian.")
+            time.sleep(1)
+
+            print(f"{GREEN} congratulations, {name}. you escaped. {RESET}")
+            return
+
+        else:
+            lives -= 1
+            print(f"{RED} incorrect. try again. {RESET}")
+            time.sleep(1)
+
+    print()
+    glitch_shake(f"{BLOOD} YOU HAVE RUN OUT OF CHANCES. {RESET}")
+    time.sleep(2)
+    death()
 
 #variables 
 lives = 5
@@ -309,4 +489,12 @@ glitch_shake(f"{BLOOD} just dont touch anything important. {RESET}")
 #room one :D
 
 room_one()
-print(letters)
+room_two()
+empty_room()
+room_three()
+room_four()
+empty_room()
+room_five()
+room_six()
+
+ending()
